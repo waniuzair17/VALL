@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Be My Valentine?</title>
+
+  <style>
+    /* Body & Background */
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    /* Card Container */
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Heading */
+    h1 {
+      color: #ff4d6d;
+      font-size: 1.5em;
+      margin: 0 0 15px 0;
+    }
+
+    /* Buttons */
+    button {
+      padding: 12px 20px;
+      margin: 10px 5px 0 5px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      min-width: 100px;
+      transition: all 0.2s ease;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background-color: #ddd;
+      position: absolute;
+    }
+
+    /* Image/GIF */
+    img, video {
+      max-width: 100%;
+      border-radius: 20px;
+      margin-top: 20px;
+    }
+
+    /* Message */
+    .message {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #333;
+    }
+
+    /* Mobile adjustments */
+    @media(max-width: 450px) {
+      h1 {
+        font-size: 1.3em;
+      }
+      button {
+        width: 80%;
+        margin: 10px 0;
+      }
+    }
+
+    /* Optional bounce animation for GIF/image */
+    #yesPage img {
+      animation: bounce 1s ease infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Question Card -->
+<div class="container" id="question">
+  <h1>Will you be my Valentine? 💖</h1>
+  <button id="yes" onclick="showYes()">Yes 💕</button>
+  <button id="no" onmouseover="moveNo()">No 🙈</button>
+</div>
+
+<!-- Yes Page -->
+<div class="container" id="yesPage" style="display:none;">
+  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Hahaha I knew it">
+  <div class="message">
+    Pakan aeshas with NO's, HUH 😎❤️  
+  </div>
+</div>
+
+<script>
+  // Move "No" button inside the container randomly
+  function moveNo() {
+    const no = document.getElementById("no");
+    const container = document.getElementById("question");
+    const cRect = container.getBoundingClientRect();
+
+    // Random top & left inside the container
+    const top = Math.random() * (cRect.height - no.offsetHeight);
+    const left = Math.random() * (cRect.width - no.offsetWidth);
+    no.style.top = top + "px";
+    no.style.left = left + "px";
+  }
+
+  // Show Yes page
+  function showYes() {
+    document.getElementById("question").style.display = "none";
+    document.getElementById("yesPage").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
